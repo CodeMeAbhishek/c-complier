@@ -6,6 +6,7 @@
 typedef struct {
     char *value;
     char *type;
+    int line;
 } StackItem;
 
 typedef struct {
@@ -16,7 +17,7 @@ typedef struct {
 void initStack(Stack *s);
 int isFull(Stack *s);
 int isEmpty(Stack *s);
-void push(Stack *s, char *value, const char *type);
+void push(Stack *s, char *value, const char *type, int line);
 StackItem pop(Stack *s);
 void display(Stack *s);
 

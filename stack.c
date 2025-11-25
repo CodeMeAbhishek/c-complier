@@ -15,7 +15,7 @@ int isEmpty(Stack *s) {
     return s->top == -1;
 }
 
-void push(Stack *s, char *value, const char *type) {
+void push(Stack *s, char *value, const char *type, int line) {
     if (isFull(s)) {
         printf("Stack Overflow! Cannot push %s\n", value);
     } else {
@@ -24,6 +24,7 @@ void push(Stack *s, char *value, const char *type) {
         // Using malloc and strcpy instead of strdup
         s->items[s->top].value = (char *)malloc(strlen(value) + 1);
         s->items[s->top].type = (char *)malloc(strlen(type) + 1);
+        s->items[s->top].line = line;
         
         if (s->items[s->top].value == NULL || s->items[s->top].type == NULL) {
              printf("Memory allocation failed for %s\n", value);
@@ -52,10 +53,10 @@ void display(Stack *s) {
         printf("Stack is empty.\n");
     } else {
         printf("Current Stack Content (Top to Bottom):\n");
-        printf("| %-15s | %-20s |\n", "TYPE", "VALUE");
-        printf("|-----------------|----------------------|\n");
+        printf("| %-15s | %-20s | %-4s |\n", "TYPE", "VALUE", "LINE");
+        printf("|-----------------|----------------------|------|\n");
         for (int i = s->top; i >= 0; i--) {
-            printf("| %-15s | %-20s |\n", s->items[i].type, s->items[i].value);
+            printf("| %-15s | %-20s | %-4d |\n", s->items[i].type, s->items[i].value, s->items[i].line);
         }
         printf("------\n");
     }

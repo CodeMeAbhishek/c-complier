@@ -10,12 +10,10 @@ static FILE *file;
 static char buffer[MAX_BUFFER];
 static char *currentToken;
 static int endOfFile = 0;
-
-// Array of delimiters
-const char delimiters[] = " +-*/,;><=()[]{}";
+static int lineNumber = 0;
 
 // Arrays for token types
-const char *keywords[] = {"int", "return", "char", "if", "else", "while", "for", "void", "float", "do", "switch", "case", "break", "default", "continue", NULL};
+const char *keywords[] = {"int", "return", "char", "if", "else", "while", "for", "void", "float", "do", "switch", "case", "break", "default", "continue", "double", NULL};
 const char *operators[] = {"+", "-", "*", "/", "=", ">", "<", "!", "&", "|", NULL};
 const char *multiCharOperators[] = {"==", ">=", "<=", "!=", "&&", "||", "++", "--", NULL};
 const char *symbols[] = {";", ",", "(", ")", "{", "}", "[", "]", ":", NULL};
@@ -81,6 +79,7 @@ void initLexer(const char *filename) {
     }
     currentToken = NULL;
     endOfFile = 0;
+    lineNumber = 0;
 }
 
 void closeLexer() {
@@ -91,13 +90,14 @@ void closeLexer() {
 }
 
 Token getNextToken() {
-    Token token = {NULL, NULL};
+    Token token = {NULL, NULL, 0};
     
     if (endOfFile) return token;
 
     // If currentToken is NULL, we need to read a new line or continue tokenizing the current line
     if (currentToken == NULL) {
         if (fgets(buffer, MAX_BUFFER, file)) {
+            lineNumber++; // Increment line number
             buffer[strcspn(buffer, "\n")] = 0; // Remove newline
             if (strlen(buffer) == 0) {
                  // Empty line, recurse to get next token
@@ -117,8 +117,13 @@ Token getNextToken() {
         return getNextToken();
     }
 
-    token.value = strdup(currentToken);
+    // Using malloc and strcpy instead of strdup
+    token.value = (char *)malloc(strlen(currentToken) + 1);
+    if (token.value != NULL) {
+        strcpy(token.value, currentToken);
+    }
     token.type = getTokenType(currentToken);
+    token.line = lineNumber;
     
     return token;
 }
