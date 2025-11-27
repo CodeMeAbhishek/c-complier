@@ -25,10 +25,7 @@ int isControl(Token *tokens, int count) {
 
 // Helper to check if line looks like a function definition/prototype
 int isFunction(Token *tokens, int count) {
-    // Heuristic: Type + ID + ( ... )
-    // Or just contains ( and ) and { or ;
-    // Simplified: if it has ( and ) and is not control, might be function.
-    // But we want to exclude function calls from "missing semicolon" check? 
+
     // No, function calls need semicolons.
     // Function definitions (with {) do NOT need semicolons.
     // Function prototypes (with ;) DO need semicolons.
